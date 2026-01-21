@@ -49,5 +49,16 @@ service cloud.firestore {
       allow read: if true;
       allow write: if isAuthenticated();
     }
+
+    // Pooja Master: Public can read rates, only Admin can write
+    match /pooja_master/{poojaId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+
+    // Vazhipadu Bookings: Private, only Admin can read/write data containing PII
+    match /vazhipadu_bookings/{bookingId} {
+      allow read, write: if isAuthenticated();
+    }
   }
 }

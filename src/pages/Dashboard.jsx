@@ -6,7 +6,7 @@ import Modal from '../components/ui/Modal';
 import Input from '../components/ui/Input';
 import { db } from '../lib/firebase';
 import { collection, addDoc, getDocs, doc, deleteDoc, updateDoc, query, orderBy, Timestamp, where } from 'firebase/firestore';
-import { Trash2, Edit2, Plus, Calendar, Upload, User as UserIcon, Image as ImageIcon, ArrowLeft, LayoutDashboard, Users, Sparkles, Bell } from 'lucide-react';
+import { Trash2, Edit2, Plus, Calendar, Upload, User as UserIcon, Image as ImageIcon, ArrowLeft, LayoutDashboard, Users, Sparkles, Bell, ScrollText, Flame } from 'lucide-react';
 import toast from 'react-hot-toast';
 import imageCompression from 'browser-image-compression';
 import { showDeleteConfirm } from '../utils/alert';
@@ -17,6 +17,8 @@ import SliderTab from '../components/dashboard/SliderTab';
 import UtsavTab from '../components/dashboard/UtsavTab';
 import GalleryTab from '../components/dashboard/GalleryTab';
 import TickerTab from '../components/dashboard/TickerTab';
+import PoojaTab from '../components/dashboard/PoojaTab';
+import VazhipaduTab from '../components/dashboard/VazhipaduTab';
 
 const Dashboard = () => {
     const [activeTab, setActiveTab] = useState('members'); // 'members' | 'events' | 'slider' | 'utsav'
@@ -604,344 +606,363 @@ const Dashboard = () => {
 
     return (
         <Layout>
-            <div className="flex flex-col lg:flex-row gap-8 min-h-[calc(100vh-100px)]">
-                {/* Sidebar Navigation */}
-                <div className="w-full lg:w-72 flex-shrink-0">
-                    <div className="bg-white rounded-xl shadow-sm border border-border sticky top-24 overflow-hidden">
-                        <div className="p-6 border-b border-border bg-primary/5">
-                            <h2 className="font-bold text-lg text-primary flex items-center gap-2">
-                                <LayoutDashboard size={20} />
-                                Admin Panel
-                            </h2>
-                            <p className="text-xs text-text-muted mt-1">Manage temple content</p>
+            <div className="container mx-auto px-4 py-8">
+                <div className="flex flex-col lg:flex-row gap-8 min-h-[calc(100vh-100px)]">
+                    {/* Sidebar Navigation */}
+                    <div className="w-full lg:w-72 flex-shrink-0">
+                        <div className="bg-white rounded-xl shadow-sm border border-border sticky top-24 overflow-hidden">
+                            <div className="p-6 border-b border-border bg-primary/5">
+                                <h2 className="font-bold text-lg text-primary flex items-center gap-2">
+                                    <LayoutDashboard size={20} />
+                                    Admin Panel
+                                </h2>
+                                <p className="text-xs text-text-muted mt-1">Manage temple content</p>
+                            </div>
+                            <nav className="p-3 space-y-1">
+                                <SidebarItem
+                                    active={activeTab === 'members'}
+                                    onClick={() => setActiveTab('members')}
+                                    icon={<Users size={18} />}
+                                    label="Main Committee"
+                                />
+                                <SidebarItem
+                                    active={activeTab === 'events'}
+                                    onClick={() => setActiveTab('events')}
+                                    icon={<Calendar size={18} />}
+                                    label="Events Management"
+                                />
+                                <SidebarItem
+                                    active={activeTab === 'vazhipadu'}
+                                    onClick={() => setActiveTab('vazhipadu')}
+                                    icon={<ScrollText size={18} />}
+                                    label="Vazhipadu / Offerings"
+                                />
+                                <SidebarItem
+                                    active={activeTab === 'pooja'}
+                                    onClick={() => setActiveTab('pooja')}
+                                    icon={<Flame size={18} />}
+                                    label="Pooja Master List"
+                                />
+                                <SidebarItem
+                                    active={activeTab === 'slider'}
+                                    onClick={() => setActiveTab('slider')}
+                                    icon={<ImageIcon size={18} />}
+                                    label="Home Page Slider"
+                                />
+                                <SidebarItem
+                                    active={activeTab === 'utsav'}
+                                    onClick={() => setActiveTab('utsav')}
+                                    icon={<Sparkles size={18} />}
+                                    label="Utsav Committee"
+                                />
+                                <SidebarItem
+                                    active={activeTab === 'gallery'}
+                                    onClick={() => setActiveTab('gallery')}
+                                    icon={<ImageIcon size={18} />}
+                                    label="Gallery"
+                                />
+                                <SidebarItem
+                                    active={activeTab === 'ticker'}
+                                    onClick={() => setActiveTab('ticker')}
+                                    icon={<Bell size={18} />}
+                                    label="Notifications"
+                                />
+                            </nav>
                         </div>
-                        <nav className="p-3 space-y-1">
-                            <SidebarItem
-                                active={activeTab === 'members'}
-                                onClick={() => setActiveTab('members')}
-                                icon={<Users size={18} />}
-                                label="Main Committee"
+                    </div>
+
+                    {/* Main Content Area */}
+                    <div className="flex-1 w-full min-w-0">
+                        {activeTab === 'members' && (
+                            <MembersTab
+                                members={members}
+                                loading={loadingMembers}
+                                onAdd={() => {
+                                    setFormData({ name: '', role: 'Member', phone: '', email: '', photoURL: '' });
+                                    setPhotoFile(null);
+                                    setEditingMemberId(null);
+                                    setIsMemberModalOpen(true);
+                                }}
+                                onEdit={handleEditMember}
+                                onDelete={handleDeleteClick}
                             />
-                            <SidebarItem
-                                active={activeTab === 'events'}
-                                onClick={() => setActiveTab('events')}
-                                icon={<Calendar size={18} />}
-                                label="Events Management"
+                        )}
+
+                        {activeTab === 'events' && (
+                            <EventsTab
+                                events={events}
+                                loading={loadingEvents}
+                                onAdd={() => {
+                                    setEventFormData({ title: '', date: '', description: '' });
+                                    setIsEventModalOpen(true);
+                                }}
+                                onDelete={handleDeleteClick}
                             />
-                            <SidebarItem
-                                active={activeTab === 'slider'}
-                                onClick={() => setActiveTab('slider')}
-                                icon={<ImageIcon size={18} />}
-                                label="Home Page Slider"
+                        )}
+
+                        {activeTab === 'vazhipadu' && <VazhipaduTab />}
+                        {activeTab === 'pooja' && <PoojaTab />}
+
+                        {activeTab === 'slider' && (
+                            <SliderTab
+                                sliderImages={sliderImages}
+                                loading={loadingSlider}
+                                onAdd={() => {
+                                    setSliderFormData({ title: '', subtitle: '', imageURL: '' });
+                                    setSliderImageFile(null);
+                                    setEditingSlideId(null);
+                                    setIsSliderModalOpen(true);
+                                }}
+                                onEdit={handleEditSlide}
+                                onDelete={handleDeleteClick}
                             />
-                            <SidebarItem
-                                active={activeTab === 'utsav'}
-                                onClick={() => setActiveTab('utsav')}
-                                icon={<Sparkles size={18} />}
-                                label="Utsav Committee"
+                        )}
+
+                        {activeTab === 'utsav' && (
+                            <UtsavTab
+                                members={utsavMembers}
+                                loading={loadingUtsav}
+                                onAdd={() => {
+                                    setUtsavFormData({ name: '', role: 'Member', phone: '', email: '', photoURL: '', year: selectedYear });
+                                    setUtsavPhotoFile(null);
+                                    setEditingUtsavId(null);
+                                    setIsUtsavModalOpen(true);
+                                }}
+                                onEdit={handleEditUtsav}
+                                onDelete={handleDeleteClick}
+                                selectedYear={selectedYear}
+                                setSelectedYear={setSelectedYear}
                             />
-                            <SidebarItem
-                                active={activeTab === 'gallery'}
-                                onClick={() => setActiveTab('gallery')}
-                                icon={<ImageIcon size={18} />}
-                                label="Gallery"
+                        )}
+
+                        {activeTab === 'gallery' && (
+                            <GalleryTab
+                                albums={albums}
+                                loading={loadingGallery}
+                                onAddAlbum={() => {
+                                    setAlbumFormData({ title: '', description: '', coverPhotoURL: '' });
+                                    setAlbumCoverFile(null);
+                                    setIsAlbumModalOpen(true);
+                                }}
+                                onDeleteAlbum={handleDeleteAlbum}
+                                galleryView={galleryView}
+                                setGalleryView={setGalleryView}
+                                currentAlbum={currentAlbum}
+                                setCurrentAlbum={setCurrentAlbum}
+                                albumImages={albumImages}
+                                fetchAlbumImages={fetchAlbumImages}
+                                onUploadPhotos={handleGalleryImageUpload}
+                                handleDeletePhoto={handleDeleteGalleryImage}
                             />
-                            <SidebarItem
-                                active={activeTab === 'ticker'}
-                                onClick={() => setActiveTab('ticker')}
-                                icon={<Bell size={18} />}
-                                label="Notifications"
+                        )}
+
+                        {activeTab === 'ticker' && (
+                            <TickerTab
+                                tickers={tickers}
+                                loading={loadingTickers}
+                                onAdd={handleAddTicker}
+                                onDelete={handleDeleteTicker}
+                                onToggleStatus={toggleTickerStatus}
+                                tickerText={tickerText}
+                                setTickerText={setTickerText}
                             />
-                        </nav>
+                        )}
                     </div>
                 </div>
 
-                {/* Main Content Area */}
-                <div className="flex-1 w-full min-w-0">
-                    {activeTab === 'members' && (
-                        <MembersTab
-                            members={members}
-                            loading={loadingMembers}
-                            onAdd={() => {
-                                setFormData({ name: '', role: 'Member', phone: '', email: '', photoURL: '' });
-                                setPhotoFile(null);
-                                setEditingMemberId(null);
-                                setIsMemberModalOpen(true);
-                            }}
-                            onEdit={handleEditMember}
-                            onDelete={handleDeleteClick}
-                        />
-                    )}
+                {/* MODALS */}
 
-                    {activeTab === 'events' && (
-                        <EventsTab
-                            events={events}
-                            loading={loadingEvents}
-                            onAdd={() => {
-                                setEventFormData({ title: '', date: '', description: '' });
-                                setIsEventModalOpen(true);
-                            }}
-                            onDelete={handleDeleteClick}
-                        />
-                    )}
+                <Modal isOpen={isMemberModalOpen} onClose={() => setIsMemberModalOpen(false)} title={editingMemberId ? "Edit Member" : "Add Member"}>
+                    <form onSubmit={handleMemberSubmit} className="space-y-3">
+                        <div className="flex justify-center mb-2">
+                            <div className="h-24 w-24 rounded-full overflow-hidden bg-gray-100 relative group border border-gray-300">
+                                {(formData.photoURL || photoFile) ? (
+                                    <img
+                                        src={photoFile ? URL.createObjectURL(photoFile) : formData.photoURL}
+                                        alt="Preview"
+                                        className="h-full w-full object-cover"
+                                    />
+                                ) : (
+                                    <div className="h-full w-full flex items-center justify-center text-gray-400">
+                                        <UserIcon size={32} />
+                                    </div>
+                                )}
+                                <label className="absolute inset-0 bg-black/50 flex items-center justify-center text-white opacity-0 group-hover:opacity-100 cursor-pointer transition-opacity">
+                                    <Upload size={20} />
+                                    <input type="file" className="hidden" accept="image/*" onChange={(e) => setPhotoFile(e.target.files[0])} />
+                                </label>
+                            </div>
+                        </div>
 
-                    {activeTab === 'slider' && (
-                        <SliderTab
-                            sliderImages={sliderImages}
-                            loading={loadingSlider}
-                            onAdd={() => {
-                                setSliderFormData({ title: '', subtitle: '', imageURL: '' });
-                                setSliderImageFile(null);
-                                setEditingSlideId(null);
-                                setIsSliderModalOpen(true);
-                            }}
-                            onEdit={handleEditSlide}
-                            onDelete={handleDeleteClick}
-                        />
-                    )}
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <div className="md:col-span-2">
+                                <Input label="Name" value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} required />
+                            </div>
 
-                    {activeTab === 'utsav' && (
-                        <UtsavTab
-                            members={utsavMembers}
-                            loading={loadingUtsav}
-                            onAdd={() => {
-                                setUtsavFormData({ name: '', role: 'Member', phone: '', email: '', photoURL: '', year: selectedYear });
-                                setUtsavPhotoFile(null);
-                                setEditingUtsavId(null);
-                                setIsUtsavModalOpen(true);
-                            }}
-                            onEdit={handleEditUtsav}
-                            onDelete={handleDeleteClick}
-                            selectedYear={selectedYear}
-                            setSelectedYear={setSelectedYear}
-                        />
-                    )}
+                            <div className="flex flex-col gap-1">
+                                <label className="block text-sm font-medium text-gray-700">Role</label>
+                                <select
+                                    className="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20"
+                                    value={formData.role}
+                                    onChange={(e) => setFormData({ ...formData, role: e.target.value })}
+                                >
+                                    <option value="President">President</option>
+                                    <option value="Vice President">Vice President</option>
+                                    <option value="Secretary">Secretary</option>
+                                    <option value="Joint Secretary">Joint Secretary</option>
+                                    <option value="Treasurer">Treasurer</option>
+                                    <option value="Member">Member</option>
+                                </select>
+                            </div>
 
-                    {activeTab === 'gallery' && (
-                        <GalleryTab
-                            albums={albums}
-                            loading={loadingGallery}
-                            onAddAlbum={() => {
-                                setAlbumFormData({ title: '', description: '', coverPhotoURL: '' });
-                                setAlbumCoverFile(null);
-                                setIsAlbumModalOpen(true);
-                            }}
-                            onDeleteAlbum={handleDeleteAlbum}
-                            galleryView={galleryView}
-                            setGalleryView={setGalleryView}
-                            currentAlbum={currentAlbum}
-                            setCurrentAlbum={setCurrentAlbum}
-                            albumImages={albumImages}
-                            fetchAlbumImages={fetchAlbumImages}
-                            onUploadPhotos={handleGalleryImageUpload}
-                            handleDeletePhoto={handleDeleteGalleryImage}
-                        />
-                    )}
+                            <Input label="Phone" value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} />
+                            <div className="md:col-span-2">
+                                <Input label="Email" type="email" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} />
+                            </div>
+                        </div>
 
-                    {activeTab === 'ticker' && (
-                        <TickerTab
-                            tickers={tickers}
-                            loading={loadingTickers}
-                            onAdd={handleAddTicker}
-                            onDelete={handleDeleteTicker}
-                            onToggleStatus={toggleTickerStatus}
-                            tickerText={tickerText}
-                            setTickerText={setTickerText}
-                        />
-                    )}
-                </div>
+                        <Button type="submit" className="w-full" disabled={uploading}>
+                            {uploading ? 'Processing...' : (editingMemberId ? 'Update Member' : 'Add Member')}
+                        </Button>
+                    </form>
+                </Modal>
+
+                <Modal isOpen={isEventModalOpen} onClose={() => setIsEventModalOpen(false)} title="Add Event">
+                    <form onSubmit={handleEventSubmit} className="space-y-3">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <Input label="Title" value={eventFormData.title} onChange={(e) => setEventFormData({ ...eventFormData, title: e.target.value })} required />
+                            <Input label="Date" type="date" value={eventFormData.date} onChange={(e) => setEventFormData({ ...eventFormData, date: e.target.value })} required />
+                        </div>
+                        <div>
+                            <label className="block text-sm font-medium text-gray-700 mb-1">Description</label>
+                            <textarea
+                                className="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 h-24"
+                                value={eventFormData.description}
+                                onChange={(e) => setEventFormData({ ...eventFormData, description: e.target.value })}
+                            />
+                        </div>
+                        <Button type="submit" className="w-full">Publish Event</Button>
+                    </form>
+                </Modal>
+
+                <Modal isOpen={isSliderModalOpen} onClose={() => setIsSliderModalOpen(false)} title={editingSlideId ? "Edit Slide" : "Add Slide"}>
+                    <form onSubmit={handleSliderSubmit} className="space-y-3">
+                        <div className="w-full h-48 bg-gray-100 rounded-lg overflow-hidden relative group border border-gray-300">
+                            {(sliderFormData.imageURL || sliderImageFile) ? (
+                                <img
+                                    src={sliderImageFile ? URL.createObjectURL(sliderImageFile) : sliderFormData.imageURL}
+                                    alt="Preview"
+                                    className="w-full h-full object-cover"
+                                />
+                            ) : (
+                                <div className="absolute inset-0 flex items-center justify-center text-gray-400">
+                                    <ImageIcon size={32} />
+                                    <span className="ml-2 text-sm">No image selected</span>
+                                </div>
+                            )}
+                            <label className="absolute inset-0 bg-black/50 flex items-center justify-center text-white opacity-0 group-hover:opacity-100 cursor-pointer transition-opacity">
+                                <Upload size={20} className="mr-2" /> Change Image
+                                <input type="file" className="hidden" accept="image/*" onChange={(e) => setSliderImageFile(e.target.files[0])} />
+                            </label>
+                        </div>
+
+                        <div className="grid grid-cols-1 gap-3">
+                            <Input label="Title" value={sliderFormData.title} onChange={(e) => setSliderFormData({ ...sliderFormData, title: e.target.value })} required />
+                            <Input label="Subtitle (Optional)" value={sliderFormData.subtitle} onChange={(e) => setSliderFormData({ ...sliderFormData, subtitle: e.target.value })} />
+                        </div>
+
+                        <Button type="submit" className="w-full" disabled={uploading}>
+                            {uploading ? 'Uploading...' : (editingSlideId ? 'Update Slide' : 'Add Slide')}
+                        </Button>
+                    </form>
+                </Modal>
+
+                <Modal isOpen={isUtsavModalOpen} onClose={() => setIsUtsavModalOpen(false)} title="Add Utsav Member">
+                    <form onSubmit={handleUtsavSubmit} className="space-y-3">
+                        <div className="flex justify-center mb-2">
+                            <div className="h-24 w-24 rounded-full overflow-hidden bg-gray-100 relative group border border-gray-300">
+                                {(utsavFormData.photoURL || utsavPhotoFile) ? (
+                                    <img
+                                        src={utsavPhotoFile ? URL.createObjectURL(utsavPhotoFile) : utsavFormData.photoURL}
+                                        alt="Preview"
+                                        className="h-full w-full object-cover"
+                                    />
+                                ) : (
+                                    <div className="h-full w-full flex items-center justify-center text-gray-400">
+                                        <UserIcon size={32} />
+                                    </div>
+                                )}
+                                <label className="absolute inset-0 bg-black/50 flex items-center justify-center text-white opacity-0 group-hover:opacity-100 cursor-pointer transition-opacity">
+                                    <Upload size={20} />
+                                    <input type="file" className="hidden" accept="image/*" onChange={(e) => setUtsavPhotoFile(e.target.files[0])} />
+                                </label>
+                            </div>
+                        </div>
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <div className="md:col-span-2">
+                                <Input label="Name" value={utsavFormData.name} onChange={(e) => setUtsavFormData({ ...utsavFormData, name: e.target.value })} required />
+                            </div>
+
+                            <div className="flex flex-col gap-1">
+                                <label className="block text-sm font-medium text-gray-700">Role</label>
+                                <select
+                                    className="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20"
+                                    value={utsavFormData.role}
+                                    onChange={(e) => setUtsavFormData({ ...utsavFormData, role: e.target.value })}
+                                >
+                                    <option value="Member">Member</option>
+                                    <option value="President">President</option>
+                                    <option value="Secretary">Secretary</option>
+                                    <option value="Treasurer">Treasurer</option>
+                                    <option value="Joint Secretary">Joint Secretary</option>
+                                    <option value="Vice President">Vice President</option>
+                                    <option value="Committee Member">Committee Member</option>
+                                </select>
+                            </div>
+
+                            <Input label="Phone" value={utsavFormData.phone} onChange={(e) => setUtsavFormData({ ...utsavFormData, phone: e.target.value })} />
+                        </div>
+
+                        <Button type="submit" className="w-full" disabled={uploading}>
+                            {uploading ? 'Processing...' : (editingUtsavId ? 'Update Member' : 'Add Member')}
+                        </Button>
+                    </form>
+                </Modal>
+
+                <Modal isOpen={isAlbumModalOpen} onClose={() => setIsAlbumModalOpen(false)} title="Create Album">
+                    <form onSubmit={handleAlbumSubmit} className="space-y-3">
+                        <div className="w-full h-48 bg-gray-100 rounded-lg overflow-hidden relative group border border-gray-300">
+                            {(albumFormData.coverPhotoURL || albumCoverFile) ? (
+                                <img
+                                    src={albumCoverFile ? URL.createObjectURL(albumCoverFile) : albumFormData.coverPhotoURL}
+                                    alt="Preview"
+                                    className="w-full h-full object-cover"
+                                />
+                            ) : (
+                                <div className="absolute inset-0 flex items-center justify-center text-gray-400">
+                                    <ImageIcon size={32} />
+                                    <span className="ml-2 text-sm">Cover Photo</span>
+                                </div>
+                            )}
+                            <label className="absolute inset-0 bg-black/50 flex items-center justify-center text-white opacity-0 group-hover:opacity-100 cursor-pointer transition-opacity">
+                                <Upload size={20} className="mr-2" /> Upload Cover
+                                <input type="file" className="hidden" accept="image/*" onChange={(e) => setAlbumCoverFile(e.target.files[0])} />
+                            </label>
+                        </div>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <Input label="Title" value={albumFormData.title} onChange={(e) => setAlbumFormData({ ...albumFormData, title: e.target.value })} required />
+                            <Input label="Description" value={albumFormData.description} onChange={(e) => setAlbumFormData({ ...albumFormData, description: e.target.value })} />
+                        </div>
+                        <Button type="submit" className="w-full" disabled={uploading}>
+                            {uploading ? 'Creating...' : 'Create Album'}
+                        </Button>
+                    </form>
+                </Modal>
+
+                {/* MODALS */}
+                {/* ... modals code ... */}
             </div>
-
-            {/* MODALS */}
-
-            <Modal isOpen={isMemberModalOpen} onClose={() => setIsMemberModalOpen(false)} title={editingMemberId ? "Edit Member" : "Add Member"}>
-                <form onSubmit={handleMemberSubmit} className="space-y-3">
-                    <div className="flex justify-center mb-2">
-                        <div className="h-24 w-24 rounded-full overflow-hidden bg-gray-100 relative group border border-gray-300">
-                            {(formData.photoURL || photoFile) ? (
-                                <img
-                                    src={photoFile ? URL.createObjectURL(photoFile) : formData.photoURL}
-                                    alt="Preview"
-                                    className="h-full w-full object-cover"
-                                />
-                            ) : (
-                                <div className="h-full w-full flex items-center justify-center text-gray-400">
-                                    <UserIcon size={32} />
-                                </div>
-                            )}
-                            <label className="absolute inset-0 bg-black/50 flex items-center justify-center text-white opacity-0 group-hover:opacity-100 cursor-pointer transition-opacity">
-                                <Upload size={20} />
-                                <input type="file" className="hidden" accept="image/*" onChange={(e) => setPhotoFile(e.target.files[0])} />
-                            </label>
-                        </div>
-                    </div>
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                        <div className="md:col-span-2">
-                            <Input label="Name" value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} required />
-                        </div>
-
-                        <div className="flex flex-col gap-1">
-                            <label className="block text-sm font-medium text-gray-700">Role</label>
-                            <select
-                                className="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20"
-                                value={formData.role}
-                                onChange={(e) => setFormData({ ...formData, role: e.target.value })}
-                            >
-                                <option value="President">President</option>
-                                <option value="Vice President">Vice President</option>
-                                <option value="Secretary">Secretary</option>
-                                <option value="Joint Secretary">Joint Secretary</option>
-                                <option value="Treasurer">Treasurer</option>
-                                <option value="Member">Member</option>
-                            </select>
-                        </div>
-
-                        <Input label="Phone" value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} />
-                        <div className="md:col-span-2">
-                            <Input label="Email" type="email" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} />
-                        </div>
-                    </div>
-
-                    <Button type="submit" className="w-full" disabled={uploading}>
-                        {uploading ? 'Processing...' : (editingMemberId ? 'Update Member' : 'Add Member')}
-                    </Button>
-                </form>
-            </Modal>
-
-            <Modal isOpen={isEventModalOpen} onClose={() => setIsEventModalOpen(false)} title="Add Event">
-                <form onSubmit={handleEventSubmit} className="space-y-3">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                        <Input label="Title" value={eventFormData.title} onChange={(e) => setEventFormData({ ...eventFormData, title: e.target.value })} required />
-                        <Input label="Date" type="date" value={eventFormData.date} onChange={(e) => setEventFormData({ ...eventFormData, date: e.target.value })} required />
-                    </div>
-                    <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1">Description</label>
-                        <textarea
-                            className="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 h-24"
-                            value={eventFormData.description}
-                            onChange={(e) => setEventFormData({ ...eventFormData, description: e.target.value })}
-                        />
-                    </div>
-                    <Button type="submit" className="w-full">Publish Event</Button>
-                </form>
-            </Modal>
-
-            <Modal isOpen={isSliderModalOpen} onClose={() => setIsSliderModalOpen(false)} title={editingSlideId ? "Edit Slide" : "Add Slide"}>
-                <form onSubmit={handleSliderSubmit} className="space-y-3">
-                    <div className="w-full h-48 bg-gray-100 rounded-lg overflow-hidden relative group border border-gray-300">
-                        {(sliderFormData.imageURL || sliderImageFile) ? (
-                            <img
-                                src={sliderImageFile ? URL.createObjectURL(sliderImageFile) : sliderFormData.imageURL}
-                                alt="Preview"
-                                className="w-full h-full object-cover"
-                            />
-                        ) : (
-                            <div className="absolute inset-0 flex items-center justify-center text-gray-400">
-                                <ImageIcon size={32} />
-                                <span className="ml-2 text-sm">No image selected</span>
-                            </div>
-                        )}
-                        <label className="absolute inset-0 bg-black/50 flex items-center justify-center text-white opacity-0 group-hover:opacity-100 cursor-pointer transition-opacity">
-                            <Upload size={20} className="mr-2" /> Change Image
-                            <input type="file" className="hidden" accept="image/*" onChange={(e) => setSliderImageFile(e.target.files[0])} />
-                        </label>
-                    </div>
-
-                    <div className="grid grid-cols-1 gap-3">
-                        <Input label="Title" value={sliderFormData.title} onChange={(e) => setSliderFormData({ ...sliderFormData, title: e.target.value })} required />
-                        <Input label="Subtitle (Optional)" value={sliderFormData.subtitle} onChange={(e) => setSliderFormData({ ...sliderFormData, subtitle: e.target.value })} />
-                    </div>
-
-                    <Button type="submit" className="w-full" disabled={uploading}>
-                        {uploading ? 'Uploading...' : (editingSlideId ? 'Update Slide' : 'Add Slide')}
-                    </Button>
-                </form>
-            </Modal>
-
-            <Modal isOpen={isUtsavModalOpen} onClose={() => setIsUtsavModalOpen(false)} title="Add Utsav Member">
-                <form onSubmit={handleUtsavSubmit} className="space-y-3">
-                    <div className="flex justify-center mb-2">
-                        <div className="h-24 w-24 rounded-full overflow-hidden bg-gray-100 relative group border border-gray-300">
-                            {(utsavFormData.photoURL || utsavPhotoFile) ? (
-                                <img
-                                    src={utsavPhotoFile ? URL.createObjectURL(utsavPhotoFile) : utsavFormData.photoURL}
-                                    alt="Preview"
-                                    className="h-full w-full object-cover"
-                                />
-                            ) : (
-                                <div className="h-full w-full flex items-center justify-center text-gray-400">
-                                    <UserIcon size={32} />
-                                </div>
-                            )}
-                            <label className="absolute inset-0 bg-black/50 flex items-center justify-center text-white opacity-0 group-hover:opacity-100 cursor-pointer transition-opacity">
-                                <Upload size={20} />
-                                <input type="file" className="hidden" accept="image/*" onChange={(e) => setUtsavPhotoFile(e.target.files[0])} />
-                            </label>
-                        </div>
-                    </div>
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                        <div className="md:col-span-2">
-                            <Input label="Name" value={utsavFormData.name} onChange={(e) => setUtsavFormData({ ...utsavFormData, name: e.target.value })} required />
-                        </div>
-
-                        <div className="flex flex-col gap-1">
-                            <label className="block text-sm font-medium text-gray-700">Role</label>
-                            <select
-                                className="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20"
-                                value={utsavFormData.role}
-                                onChange={(e) => setUtsavFormData({ ...utsavFormData, role: e.target.value })}
-                            >
-                                <option value="Member">Member</option>
-                                <option value="President">President</option>
-                                <option value="Secretary">Secretary</option>
-                                <option value="Treasurer">Treasurer</option>
-                                <option value="Joint Secretary">Joint Secretary</option>
-                                <option value="Vice President">Vice President</option>
-                                <option value="Committee Member">Committee Member</option>
-                            </select>
-                        </div>
-
-                        <Input label="Phone" value={utsavFormData.phone} onChange={(e) => setUtsavFormData({ ...utsavFormData, phone: e.target.value })} />
-                    </div>
-
-                    <Button type="submit" className="w-full" disabled={uploading}>
-                        {uploading ? 'Processing...' : (editingUtsavId ? 'Update Member' : 'Add Member')}
-                    </Button>
-                </form>
-            </Modal>
-
-            <Modal isOpen={isAlbumModalOpen} onClose={() => setIsAlbumModalOpen(false)} title="Create Album">
-                <form onSubmit={handleAlbumSubmit} className="space-y-3">
-                    <div className="w-full h-48 bg-gray-100 rounded-lg overflow-hidden relative group border border-gray-300">
-                        {(albumFormData.coverPhotoURL || albumCoverFile) ? (
-                            <img
-                                src={albumCoverFile ? URL.createObjectURL(albumCoverFile) : albumFormData.coverPhotoURL}
-                                alt="Preview"
-                                className="w-full h-full object-cover"
-                            />
-                        ) : (
-                            <div className="absolute inset-0 flex items-center justify-center text-gray-400">
-                                <ImageIcon size={32} />
-                                <span className="ml-2 text-sm">Cover Photo</span>
-                            </div>
-                        )}
-                        <label className="absolute inset-0 bg-black/50 flex items-center justify-center text-white opacity-0 group-hover:opacity-100 cursor-pointer transition-opacity">
-                            <Upload size={20} className="mr-2" /> Upload Cover
-                            <input type="file" className="hidden" accept="image/*" onChange={(e) => setAlbumCoverFile(e.target.files[0])} />
-                        </label>
-                    </div>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                        <Input label="Title" value={albumFormData.title} onChange={(e) => setAlbumFormData({ ...albumFormData, title: e.target.value })} required />
-                        <Input label="Description" value={albumFormData.description} onChange={(e) => setAlbumFormData({ ...albumFormData, description: e.target.value })} />
-                    </div>
-                    <Button type="submit" className="w-full" disabled={uploading}>
-                        {uploading ? 'Creating...' : 'Create Album'}
-                    </Button>
-                </form>
-            </Modal>
-
         </Layout>
     );
 };

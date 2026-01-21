@@ -50,21 +50,30 @@ const Home = () => {
                 </div>
             )}
 
-            <div className="mt-16">
-                <h2 className="text-2xl font-bold mb-6 text-center text-primary">Temple Highlights</h2>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="container mx-auto px-4 py-16">
+                <h2 className="text-3xl font-bold mb-10 text-center text-primary">Temple Highlights</h2>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                     {/* Placeholders for highlights/images */}
-                    <div className="bg-surface p-6 rounded-lg shadow-md border border-border">
-                        <h3 className="text-xl font-bold mb-2">Daily Pooja</h3>
-                        <p className="text-text-muted">Join us for the morning and evening aarti.</p>
+                    <div className="bg-surface p-8 rounded-2xl shadow-sm border border-border/50 hover:shadow-md transition-all hover:-translate-y-1">
+                        <div className="h-12 w-12 bg-primary/10 rounded-full flex items-center justify-center text-primary mb-4">
+                            <span className="text-2xl">🕉️</span>
+                        </div>
+                        <h3 className="text-xl font-bold mb-3 text-gray-800">Daily Pooja</h3>
+                        <p className="text-text-muted leading-relaxed">Join us for the morning (~5:30 AM) and evening (~6:30 PM) aarti and experience divine blessings.</p>
                     </div>
-                    <div className="bg-surface p-6 rounded-lg shadow-md border border-border">
-                        <h3 className="text-xl font-bold mb-2">Festivals</h3>
-                        <p className="text-text-muted">Celebrate major festivals with the community.</p>
+                    <div className="bg-surface p-8 rounded-2xl shadow-sm border border-border/50 hover:shadow-md transition-all hover:-translate-y-1">
+                        <div className="h-12 w-12 bg-primary/10 rounded-full flex items-center justify-center text-primary mb-4">
+                            <span className="text-2xl">🎉</span>
+                        </div>
+                        <h3 className="text-xl font-bold mb-3 text-gray-800">Festivals</h3>
+                        <p className="text-text-muted leading-relaxed">Celebrate major festivals like Navaratri, Mandalapooja, and Pongal with the entire community.</p>
                     </div>
-                    <div className="bg-surface p-6 rounded-lg shadow-md border border-border">
-                        <h3 className="text-xl font-bold mb-2">Annadanam</h3>
-                        <p className="text-text-muted">Participate in our community feeding programs.</p>
+                    <div className="bg-surface p-8 rounded-2xl shadow-sm border border-border/50 hover:shadow-md transition-all hover:-translate-y-1">
+                        <div className="h-12 w-12 bg-primary/10 rounded-full flex items-center justify-center text-primary mb-4">
+                            <span className="text-2xl">🍲</span>
+                        </div>
+                        <h3 className="text-xl font-bold mb-3 text-gray-800">Annadanam</h3>
+                        <p className="text-text-muted leading-relaxed">Participate in our Annadanam programs. Serving food to devotees is serving God.</p>
                     </div>
                 </div>
             </div>

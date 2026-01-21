@@ -34,16 +34,16 @@ const Ticker = () => {
     if (loading || notifications.length === 0) return null;
 
     return (
-        <div className="fixed bottom-0 left-0 right-0 bg-accent text-primary py-2 overflow-hidden shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)] z-50 border-t border-primary/10">
-            <div className="container mx-auto px-4 flex items-center">
-                <div className="flex-shrink-0 bg-accent z-10 pr-4 flex items-center font-bold text-sm uppercase tracking-wider">
-                    <Bell size={16} className="mr-2 animate-pulse" />
+        <div className="fixed bottom-0 left-0 right-0 bg-accent text-primary py-1 overflow-hidden shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)] z-50 border-t border-primary/10 h-8 flex items-center">
+            <div className="container mx-auto px-4 flex items-center h-full">
+                <div className="flex-shrink-0 bg-accent z-10 pr-2 flex items-center font-bold text-xs uppercase tracking-wider h-full">
+                    <Bell size={14} className="mr-1 animate-pulse" />
                     Updates:
                 </div>
-                <div className="overflow-hidden relative flex-1">
+                <div className="overflow-hidden relative flex-1 h-full flex items-center">
                     <div className="animate-marquee whitespace-nowrap flex items-center">
                         {notifications.map((note, index) => (
-                            <span key={note.id} className="mx-8 font-medium inline-flex items-center">
+                            <span key={note.id} className="mx-8 text-xs font-medium inline-flex items-center">
                                 {note.text}
                                 {index < notifications.length - 1 && (
                                     <span className="ml-8 text-primary/40">•</span>
