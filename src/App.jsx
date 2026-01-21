@@ -7,10 +7,13 @@ import Home from './pages/Home';
 import Events from './pages/Events';
 import ProtectedRoute from './components/layout/ProtectedRoute';
 
+import { Toaster } from 'react-hot-toast';
+
 function App() {
   return (
     <Router>
       <AuthProvider>
+        <Toaster position="top-right" toastOptions={{ duration: 4000 }} />
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/events" element={<Events />} />

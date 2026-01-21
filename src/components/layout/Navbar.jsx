@@ -1,11 +1,16 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { Menu, X, User } from 'lucide-react';
 
 const Navbar = () => {
     const { currentUser, logout } = useAuth();
     const [isMenuOpen, setIsMenuOpen] = React.useState(false);
+    const location = useLocation();
+
+    const isActive = (path) => {
+        return location.pathname === path ? 'text-accent font-bold' : 'hover:text-accent';
+    };
 
     return (
         <nav className="bg-primary text-white shadow-md sticky top-0 z-50">
@@ -24,18 +29,18 @@ const Navbar = () => {
 
                     {/* Desktop Menu */}
                     <div className="hidden md:flex items-center gap-6">
-                        <Link to="/" className="hover:text-accent transition-colors">Home</Link>
-                        <Link to="/events" className="hover:text-accent transition-colors">Events</Link>
+                        <Link to="/" className={`transition-colors ${isActive('/')}`}>Home</Link>
+                        <Link to="/events" className={`transition-colors ${isActive('/events')}`}>Events</Link>
 
                         {currentUser ? (
                             <>
-                                <Link to="/admin/dashboard" className="hover:text-accent transition-colors">Dashboard</Link>
+                                <Link to="/admin/dashboard" className={`transition-colors ${isActive('/admin/dashboard')}`}>Dashboard</Link>
                                 <button onClick={() => logout()} className="btn btn-outline border-white text-white hover:bg-white hover:text-primary">
                                     Logout
                                 </button>
                             </>
                         ) : (
-                            <Link to="/login" className="flex items-center gap-1 hover:text-accent transition-colors">
+                            <Link to="/login" className={`flex items-center gap-1 transition-colors ${isActive('/login')}`}>
                                 <User size={18} /> Login
                             </Link>
                         )}
@@ -54,17 +59,17 @@ const Navbar = () => {
                 {isMenuOpen && (
                     <div className="md:hidden pb-4 pt-2 border-t border-primary-light">
                         <div className="flex flex-col gap-3">
-                            <Link to="/" className="block py-2 hover:text-accent" onClick={() => setIsMenuOpen(false)}>Home</Link>
-                            <Link to="/events" className="block py-2 hover:text-accent" onClick={() => setIsMenuOpen(false)}>Events</Link>
+                            <Link to="/" className={`block py-2 ${isActive('/')}`} onClick={() => setIsMenuOpen(false)}>Home</Link>
+                            <Link to="/events" className={`block py-2 ${isActive('/events')}`} onClick={() => setIsMenuOpen(false)}>Events</Link>
                             {currentUser ? (
                                 <>
-                                    <Link to="/admin/dashboard" className="block py-2 hover:text-accent" onClick={() => setIsMenuOpen(false)}>Dashboard</Link>
+                                    <Link to="/admin/dashboard" className={`block py-2 ${isActive('/admin/dashboard')}`} onClick={() => setIsMenuOpen(false)}>Dashboard</Link>
                                     <button onClick={() => { logout(); setIsMenuOpen(false); }} className="text-left py-2 hover:text-accent">
                                         Logout
                                     </button>
                                 </>
                             ) : (
-                                <Link to="/login" className="block py-2 hover:text-accent" onClick={() => setIsMenuOpen(false)}>Login</Link>
+                                <Link to="/login" className={`block py-2 ${isActive('/login')}`} onClick={() => setIsMenuOpen(false)}>Login</Link>
                             )}
                         </div>
                     </div>

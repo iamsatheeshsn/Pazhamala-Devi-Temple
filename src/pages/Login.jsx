@@ -5,6 +5,7 @@ import Layout from '../components/layout/Layout';
 import Card from '../components/ui/Card';
 import Input from '../components/ui/Input';
 import Button from '../components/ui/Button';
+import toast from 'react-hot-toast';
 
 const Login = () => {
     const [email, setEmail] = useState('');
@@ -21,9 +22,11 @@ const Login = () => {
             setError('');
             setLoading(true);
             await login(email, password);
+            toast.success('Logged in successfully!');
             navigate('/admin/dashboard');
         } catch (err) {
             console.error(err);
+            toast.error('Failed to log in. Please check your credentials.');
             setError('Failed to log in. Please check your credentials.');
         }
         setLoading(false);
