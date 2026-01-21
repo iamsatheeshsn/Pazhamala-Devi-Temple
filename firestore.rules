@@ -14,9 +14,40 @@ service cloud.firestore {
       allow write: if isAuthenticated();
     }
 
-    // Members: Only Admin can read and write
+    // Members (Main Committee): Public can read, only Admin can write
     match /members/{memberId} {
-      allow read, write: if isAuthenticated();
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+
+    // Slider Images: Public can read, only Admin can write
+    match /slider_images/{slideId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+
+    // Utsav Members: Public can read, only Admin can write
+    match /utsav_members/{memberId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+
+    // Gallery Albums: Public can read, only Admin can write
+    match /albums/{albumId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+
+    // Gallery Images: Public can read, only Admin can write
+    match /gallery_images/{imageId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+
+    // Ticker Notifications: Public can read, only Admin can write
+    match /ticker_notifications/{noteId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
     }
   }
 }

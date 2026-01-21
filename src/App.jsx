@@ -5,6 +5,10 @@ import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
 import Home from './pages/Home';
 import Events from './pages/Events';
+import UtsavCommittee from './pages/UtsavCommittee';
+import MainCommittee from './pages/MainCommittee';
+import Gallery from './pages/Gallery';
+import AlbumView from './pages/AlbumView';
 import ProtectedRoute from './components/layout/ProtectedRoute';
 
 import { Toaster } from 'react-hot-toast';
@@ -17,6 +21,10 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/events" element={<Events />} />
+          <Route path="/gallery" element={<Gallery />} />
+          <Route path="/gallery/:albumId" element={<AlbumView />} />
+          <Route path="/utsav-committee" element={<UtsavCommittee />} />
+          <Route path="/main-committee" element={<MainCommittee />} />
           <Route path="/login" element={<Login />} />
           <Route
             path="/admin/dashboard"

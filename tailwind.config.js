@@ -7,28 +7,28 @@ export default {
     theme: {
         extend: {
             colors: {
-                primary: {
-                    DEFAULT: '#8B0000', // Deep Red
-                    light: '#A52A2A',
-                },
-                accent: {
-                    DEFAULT: '#FFD700', // Gold
-                    light: '#FFEA70',
-                },
-                bg: '#FAFAFA',
-                surface: '#FFFFFF',
-                text: {
-                    DEFAULT: '#1A1A1A',
-                    muted: '#666666',
-                },
-                border: '#E5E5E5',
+                primary: '#8B0000', // Deep Red (Temple/Kumkum)
+                'primary-light': '#B22222',
+                accent: '#FFD700', // Gold (Divine/Jewelry)
+                bg: '#FFF8E7', // Cosmic Latte / Cream (Parchment/Traditional)
+                'text-main': '#2C1810', // Dark Brown
+                'text-muted': '#5D4037',
+                border: '#DEB887',
             },
             fontFamily: {
-                sans: ['Inter', 'system-ui', 'sans-serif'],
+                sans: ['Inter', 'sans-serif'],
+                // You might want a serif font for headings later, e.g., 'Playfair Display'
             },
+            animation: {
+                'marquee': 'marquee 25s linear infinite',
+            },
+            keyframes: {
+                marquee: {
+                    '0%': { transform: 'translateX(100%)' },
+                    '100%': { transform: 'translateX(-100%)' },
+                }
+            }
         },
     },
-    plugins: [
-        require("tailwindcss-animate"),
-    ],
+    plugins: [],
 }
