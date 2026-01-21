@@ -1,0 +1,22 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper function to check if user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Events: Public can read, only Admin (Auth users) can write
+    match /events/{eventId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+
+    // Members: Only Admin can read and write
+    match /members/{memberId} {
+      allow read, write: if isAuthenticated();
+    }
+  }
+}

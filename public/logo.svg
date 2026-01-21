@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#DAA520;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#8B0000" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  
+  <!-- Background Circle -->
+  <circle cx="50" cy="50" r="45" fill="none" stroke="url(#goldGradient)" stroke-width="3" filter="url(#shadow)" />
+  <circle cx="50" cy="50" r="40" fill="#FFF8F0" />
+  
+  <!-- Trishul (Trident) - Central Element -->
+  <path d="M50 15 
+           C 50 15, 35 25, 35 45 
+           Q 35 55, 45 55 
+           L 45 85 
+           L 55 85 
+           L 55 55 
+           Q 65 55, 65 45 
+           C 65 25, 50 15, 50 15 
+           Z" 
+        fill="#8B0000" stroke="#800000" stroke-width="1" />
+        
+  <!-- Center Spike detail -->
+  <path d="M50 20 L50 55" stroke="#FFD700" stroke-width="2" stroke-linecap="round" />
+  
+  <!-- Bindi / Dot -->
+  <circle cx="50" cy="65" r="3" fill="#FF0000" />
+  
+  <!-- Decorative Bottom curves -->
+  <path d="M30 70 Q 50 80, 70 70" fill="none" stroke="#DAA520" stroke-width="2" />
+</svg>
