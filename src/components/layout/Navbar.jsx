@@ -38,6 +38,7 @@ const Navbar = () => {
                         <NavLink to="/" label="Home" active={location.pathname === '/'} />
                         <NavLink to="/events" label="Events" active={location.pathname === '/events'} />
                         <NavLink to="/gallery" label="Gallery" active={location.pathname === '/gallery'} />
+                        <NavLink to="/poojas" label="Pooja List" active={location.pathname === '/poojas'} />
 
                         {/* Dropdown for Committees could be nice, but sticking to flat for now */}
                         <NavLink to="/utsav-committee" label="Utsav Committee" active={location.pathname === '/utsav-committee'} />
@@ -82,6 +83,7 @@ const Navbar = () => {
                             <MobileNavLink to="/" label="Home" onClick={() => setIsMenuOpen(false)} active={location.pathname === '/'} />
                             <MobileNavLink to="/events" label="Events" onClick={() => setIsMenuOpen(false)} active={location.pathname === '/events'} />
                             <MobileNavLink to="/gallery" label="Gallery" onClick={() => setIsMenuOpen(false)} active={location.pathname === '/gallery'} />
+                            <MobileNavLink to="/poojas" label="Pooja List" onClick={() => setIsMenuOpen(false)} active={location.pathname === '/poojas'} />
                             <MobileNavLink to="/utsav-committee" label="Utsav Committee" onClick={() => setIsMenuOpen(false)} active={location.pathname === '/utsav-committee'} />
                             <MobileNavLink to="/main-committee" label="Main Committee" onClick={() => setIsMenuOpen(false)} active={location.pathname === '/main-committee'} />
 

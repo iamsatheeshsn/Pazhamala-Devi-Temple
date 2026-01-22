@@ -9,6 +9,7 @@ import UtsavCommittee from './pages/UtsavCommittee';
 import MainCommittee from './pages/MainCommittee';
 import Gallery from './pages/Gallery';
 import AlbumView from './pages/AlbumView';
+import Poojas from './pages/Poojas';
 import ProtectedRoute from './components/layout/ProtectedRoute';
 
 import { Toaster } from 'react-hot-toast';
@@ -23,6 +24,7 @@ function App() {
           <Route path="/events" element={<Events />} />
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/gallery/:albumId" element={<AlbumView />} />
+          <Route path="/poojas" element={<Poojas />} />
           <Route path="/utsav-committee" element={<UtsavCommittee />} />
           <Route path="/main-committee" element={<MainCommittee />} />
           <Route path="/login" element={<Login />} />
