@@ -57,8 +57,10 @@ service cloud.firestore {
     }
 
     // Vazhipadu Bookings: Private, only Admin can read/write data containing PII
+    // Vazhipadu Bookings: Public can create (book), only Admin can read/manage
     match /vazhipadu_bookings/{bookingId} {
-      allow read, write: if isAuthenticated();
+      allow create: if true;
+      allow read, update, delete: if isAuthenticated();
     }
   }
 }

@@ -49,12 +49,6 @@ const Dashboard = () => {
     const [photoFile, setPhotoFile] = useState(null);
     const [uploading, setUploading] = useState(false);
 
-    // Events State
-    const [events, setEvents] = useState([]);
-    const [loadingEvents, setLoadingEvents] = useState(false);
-    const [isEventModalOpen, setIsEventModalOpen] = useState(false);
-    const [eventFormData, setEventFormData] = useState({ title: '', date: '', description: '' });
-
     // Gallery State
     const [galleryView, setGalleryView] = useState('list'); // 'list' | 'detail'
     const [albums, setAlbums] = useState([]);
@@ -73,8 +67,7 @@ const Dashboard = () => {
 
     useEffect(() => {
         if (activeTab === 'members') fetchMembers();
-        if (activeTab === 'events') fetchEvents();
-        if (activeTab === 'events') fetchEvents();
+        // Events manages its own data now
         if (activeTab === 'slider') fetchSliderImages();
         if (activeTab === 'utsav') fetchUtsavMembers();
         if (activeTab === 'gallery') fetchAlbums();
@@ -219,37 +212,7 @@ const Dashboard = () => {
         setIsMemberModalOpen(true);
     }
 
-    // --- Event Functions ---
-    const fetchEvents = async () => {
-        try {
-            setLoadingEvents(true);
-            const q = query(collection(db, "events"), orderBy("date", "asc"));
-            const querySnapshot = await getDocs(q);
-            const list = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-            setEvents(list);
-        } catch (e) {
-            console.error("Error fetching events:", e);
-        } finally {
-            setLoadingEvents(false);
-        }
-    };
 
-    const handleEventSubmit = async (e) => {
-        e.preventDefault();
-        try {
-            await addDoc(collection(db, "events"), {
-                ...eventFormData,
-                timestamp: Timestamp.now()
-            });
-            toast.success('Event published successfully');
-            setIsEventModalOpen(false);
-            setEventFormData({ title: '', date: '', description: '' });
-            fetchEvents();
-        } catch (error) {
-            console.error("Error adding event:", error);
-            toast.error('Failed to publish event');
-        }
-    }
 
     // --- Slider Functions ---
     const fetchSliderImages = async () => {
@@ -688,17 +651,7 @@ const Dashboard = () => {
                             />
                         )}
 
-                        {activeTab === 'events' && (
-                            <EventsTab
-                                events={events}
-                                loading={loadingEvents}
-                                onAdd={() => {
-                                    setEventFormData({ title: '', date: '', description: '' });
-                                    setIsEventModalOpen(true);
-                                }}
-                                onDelete={handleDeleteClick}
-                            />
-                        )}
+                        {activeTab === 'events' && <EventsTab />}
 
                         {activeTab === 'vazhipadu' && <VazhipaduTab />}
                         {activeTab === 'pooja' && <PoojaTab />}
@@ -827,23 +780,7 @@ const Dashboard = () => {
                     </form>
                 </Modal>
 
-                <Modal isOpen={isEventModalOpen} onClose={() => setIsEventModalOpen(false)} title="Add Event">
-                    <form onSubmit={handleEventSubmit} className="space-y-3">
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                            <Input label="Title" value={eventFormData.title} onChange={(e) => setEventFormData({ ...eventFormData, title: e.target.value })} required />
-                            <Input label="Date" type="date" value={eventFormData.date} onChange={(e) => setEventFormData({ ...eventFormData, date: e.target.value })} required />
-                        </div>
-                        <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-1">Description</label>
-                            <textarea
-                                className="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 h-24"
-                                value={eventFormData.description}
-                                onChange={(e) => setEventFormData({ ...eventFormData, description: e.target.value })}
-                            />
-                        </div>
-                        <Button type="submit" className="w-full">Publish Event</Button>
-                    </form>
-                </Modal>
+
 
                 <Modal isOpen={isSliderModalOpen} onClose={() => setIsSliderModalOpen(false)} title={editingSlideId ? "Edit Slide" : "Add Slide"}>
                     <form onSubmit={handleSliderSubmit} className="space-y-3">
