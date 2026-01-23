@@ -36,13 +36,13 @@ const Navbar = () => {
                     {/* Desktop Menu */}
                     <div className="hidden md:flex items-center gap-1">
                         <NavLink to="/" label="Home" active={location.pathname === '/'} />
+                        <NavLink to="/poojas" label="Pooja List" active={location.pathname === '/poojas'} />
                         <NavLink to="/events" label="Events" active={location.pathname === '/events'} />
                         <NavLink to="/gallery" label="Gallery" active={location.pathname === '/gallery'} />
-                        <NavLink to="/poojas" label="Pooja List" active={location.pathname === '/poojas'} />
 
                         {/* Dropdown for Committees could be nice, but sticking to flat for now */}
-                        <NavLink to="/utsav-committee" label="Utsav Committee" active={location.pathname === '/utsav-committee'} />
                         <NavLink to="/main-committee" label="Main Committee" active={location.pathname === '/main-committee'} />
+                        <NavLink to="/utsav-committee" label="Utsav Committee" active={location.pathname === '/utsav-committee'} />
 
                         <div className="w-px h-6 bg-white/20 mx-2"></div>
 
@@ -81,11 +81,11 @@ const Navbar = () => {
                     <div className="md:hidden py-4 border-t border-white/10 animate-fade-in-down">
                         <div className="flex flex-col gap-2">
                             <MobileNavLink to="/" label="Home" onClick={() => setIsMenuOpen(false)} active={location.pathname === '/'} />
+                            <MobileNavLink to="/poojas" label="Pooja List" onClick={() => setIsMenuOpen(false)} active={location.pathname === '/poojas'} />
                             <MobileNavLink to="/events" label="Events" onClick={() => setIsMenuOpen(false)} active={location.pathname === '/events'} />
                             <MobileNavLink to="/gallery" label="Gallery" onClick={() => setIsMenuOpen(false)} active={location.pathname === '/gallery'} />
-                            <MobileNavLink to="/poojas" label="Pooja List" onClick={() => setIsMenuOpen(false)} active={location.pathname === '/poojas'} />
-                            <MobileNavLink to="/utsav-committee" label="Utsav Committee" onClick={() => setIsMenuOpen(false)} active={location.pathname === '/utsav-committee'} />
                             <MobileNavLink to="/main-committee" label="Main Committee" onClick={() => setIsMenuOpen(false)} active={location.pathname === '/main-committee'} />
+                            <MobileNavLink to="/utsav-committee" label="Utsav Committee" onClick={() => setIsMenuOpen(false)} active={location.pathname === '/utsav-committee'} />
 
                             <div className="h-px bg-white/10 my-2"></div>
 

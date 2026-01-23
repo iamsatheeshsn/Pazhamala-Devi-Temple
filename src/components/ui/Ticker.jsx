@@ -3,7 +3,7 @@ import { db } from '../../lib/firebase';
 import { collection, getDocs, query, where, orderBy } from 'firebase/firestore';
 import { Bell } from 'lucide-react';
 
-const Ticker = () => {
+const Ticker = ({ onVisibilityChange }) => {
     const [notifications, setNotifications] = useState([]);
     const [loading, setLoading] = useState(true);
 
@@ -21,15 +21,21 @@ const Ticker = () => {
                 list.sort((a, b) => (b.timestamp?.seconds || 0) - (a.timestamp?.seconds || 0));
 
                 setNotifications(list);
+                if (onVisibilityChange) {
+                    onVisibilityChange(list.length > 0);
+                }
             } catch (error) {
                 console.error("Error fetching ticker:", error);
+                if (onVisibilityChange) {
+                    onVisibilityChange(false);
+                }
             } finally {
                 setLoading(false);
             }
         };
 
         fetchNotifications();
-    }, []);
+    }, [onVisibilityChange]);
 
     if (loading || notifications.length === 0) return null;
 
