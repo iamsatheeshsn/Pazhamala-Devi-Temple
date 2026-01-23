@@ -3,8 +3,9 @@ import DevoteeLayout from '../../components/layout/DevoteeLayout';
 import { useAuth } from '../../context/AuthContext';
 import { db } from '../../lib/firebase';
 import { doc, getDoc } from 'firebase/firestore';
-import { Calendar, User, Clock } from 'lucide-react';
+import { Calendar, User, Clock, Sunrise, Sunset, CloudSun } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { getPanchangamData } from '../../utils/panchangam';
 
 const DevoteeDashboard = () => {
     const { currentUser } = useAuth();
@@ -67,17 +68,29 @@ const DevoteeDashboard = () => {
                                     May the blessings of Pazhamala Devi be with you. Welcome to your spiritual sanctuary.
                                 </p>
                             </div>
-                            <div className="flex-shrink-0 bg-white/60 backdrop-blur-sm px-6 py-3 rounded-2xl border border-orange-200 shadow-sm">
-                                <p className="text-sm font-semibold text-orange-800 uppercase tracking-wider mb-1">Today's Darshan</p>
-                                <div className="flex items-center gap-3">
-                                    <div className="flex items-center text-sm font-medium text-gray-700">
-                                        <Clock size={16} className="text-orange-500 mr-1.5" />
-                                        <span>Morning: 5:00 - 11:00 AM</span>
+                            <div className="flex-shrink-0 bg-white/60 backdrop-blur-sm px-6 py-4 rounded-2xl border border-orange-200 shadow-sm min-w-[300px]">
+                                <p className="text-sm font-semibold text-orange-800 uppercase tracking-wider mb-3">Today's Panchangam</p>
+                                <div className="space-y-3">
+                                    <div className="flex items-center justify-between text-sm">
+                                        <div className="flex items-center text-gray-700">
+                                            <Sunrise size={16} className="text-orange-500 mr-2" />
+                                            <span>Sunrise</span>
+                                        </div>
+                                        <span className="font-medium">{getPanchangamData(new Date()).sunData.sunrise}</span>
                                     </div>
-                                    <div className="w-px h-4 bg-orange-300"></div>
-                                    <div className="flex items-center text-sm font-medium text-gray-700">
-                                        <Clock size={16} className="text-orange-500 mr-1.5" />
-                                        <span>Evening: 5:00 - 8:00 PM</span>
+                                    <div className="flex items-center justify-between text-sm">
+                                        <div className="flex items-center text-gray-700">
+                                            <CloudSun size={16} className="text-gray-500 mr-2" />
+                                            <span>Rahu Kalam</span>
+                                        </div>
+                                        <span className="font-medium text-red-600">
+                                            {getPanchangamData(new Date()).rahuKalam.start} - {getPanchangamData(new Date()).rahuKalam.end}
+                                        </span>
+                                    </div>
+                                    <div className="pt-2 border-t border-orange-200/50 mt-2">
+                                        <Link to="/devotee/calendar" className="text-xs font-semibold text-orange-700 hover:text-orange-800 flex items-center justify-center">
+                                            View Full Calendar &rarr;
+                                        </Link>
                                     </div>
                                 </div>
                             </div>

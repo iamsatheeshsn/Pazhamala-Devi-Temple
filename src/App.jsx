@@ -7,6 +7,7 @@ import DevoteeSignup from './pages/auth/DevoteeSignup';
 import DevoteeDashboard from './pages/devotee/DevoteeDashboard';
 import Profile from './pages/devotee/Profile';
 import BookingHistory from './pages/devotee/BookingHistory';
+import TempleCalendar from './pages/devotee/Calendar';
 import Dashboard from './pages/Dashboard';
 import Home from './pages/Home';
 import Events from './pages/Events';
@@ -36,6 +37,7 @@ function App() {
           <Route path="/login" element={<DevoteeLogin />} />
           <Route path="/signup" element={<DevoteeSignup />} />
           <Route path="/devotee/dashboard" element={<DevoteeDashboard />} />
+          <Route path="/devotee/calendar" element={<TempleCalendar />} />
           <Route path="/devotee/profile" element={<Profile />} />
           <Route path="/devotee/bookings" element={<BookingHistory />} />
           <Route path="/admin/login" element={<Login />} />

@@ -1,7 +1,7 @@
 import React from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { Navigate, Link, useLocation } from 'react-router-dom';
-import { Home, User, History, LogOut, LayoutDashboard } from 'lucide-react';
+import { Home, User, History, LogOut, LayoutDashboard, Calendar as CalendarIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 const DevoteeLayout = ({ children }) => {
@@ -23,6 +23,7 @@ const DevoteeLayout = ({ children }) => {
 
     const navItems = [
         { path: '/devotee/dashboard', label: 'Dashboard', icon: <LayoutDashboard size={20} /> },
+        { path: '/devotee/calendar', label: 'Temple Calendar', icon: <CalendarIcon size={20} /> },
         { path: '/devotee/bookings', label: 'My Bookings', icon: <History size={20} /> },
         { path: '/devotee/profile', label: 'Profile', icon: <User size={20} /> },
     ];
