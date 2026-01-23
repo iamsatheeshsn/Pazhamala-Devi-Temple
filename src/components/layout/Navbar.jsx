@@ -51,7 +51,11 @@ const Navbar = () => {
 
                         {currentUser ? (
                             <>
-                                <NavLink to="/admin/dashboard" label={t('nav.dashboard')} active={location.pathname.startsWith('/admin')} />
+                                <NavLink
+                                    to={currentUser.role === 'admin' ? "/admin/dashboard" : "/devotee/dashboard"}
+                                    label={t('nav.dashboard')}
+                                    active={location.pathname.includes('dashboard')}
+                                />
                                 <button
                                     onClick={() => logout()}
                                     className="ml-2 px-4 py-2 rounded-full border border-white/30 hover:bg-white hover:text-primary transition-all text-sm font-medium"
@@ -99,7 +103,12 @@ const Navbar = () => {
 
                             {currentUser ? (
                                 <>
-                                    <MobileNavLink to="/admin/dashboard" label={t('nav.dashboard')} onClick={() => setIsMenuOpen(false)} active={location.pathname.startsWith('/admin')} />
+                                    <MobileNavLink
+                                        to={currentUser.role === 'admin' ? "/admin/dashboard" : "/devotee/dashboard"}
+                                        label={t('nav.dashboard')}
+                                        onClick={() => setIsMenuOpen(false)}
+                                        active={location.pathname.includes('dashboard')}
+                                    />
                                     <button
                                         onClick={() => { logout(); setIsMenuOpen(false); }}
                                         className="text-left w-full px-4 py-3 rounded-lg hover:bg-white/10 text-red-200 transition-colors"

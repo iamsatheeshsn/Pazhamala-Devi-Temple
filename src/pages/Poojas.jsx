@@ -5,12 +5,19 @@ import { db } from '../lib/firebase';
 import { collection, query, orderBy, getDocs } from 'firebase/firestore';
 import { Flame, Star, Sparkles, Search } from 'lucide-react';
 import Input from '../components/ui/Input';
+import { useAuth } from '../context/AuthContext';
+import { useNavigate } from 'react-router-dom';
+import BookingModal from '../components/poojas/BookingModal';
+import { ArrowRight } from 'lucide-react';
 
 const Poojas = () => {
     const { t } = useTranslation();
     const [poojas, setPoojas] = useState([]);
     const [loading, setLoading] = useState(true);
     const [searchTerm, setSearchTerm] = useState('');
+    const [selectedPooja, setSelectedPooja] = useState(null);
+    const { currentUser } = useAuth();
+    const navigate = useNavigate();
 
     useEffect(() => {
         const fetchPoojas = async () => {
@@ -104,16 +111,31 @@ const Poojas = () => {
                                         {pooja.description || "A special offering to the deity for blessings and prosperity."}
                                     </p>
 
-                                    {/* Optional: Add to cart or book button if functionality existed */}
-                                    {/* <div className="pt-4 border-t border-gray-100">
-                                        <button className="text-sm font-bold text-primary flex items-center hover:gap-2 transition-all">
+                                    <div className="pt-4 border-t border-gray-100">
+                                        <button
+                                            onClick={() => {
+                                                if (!currentUser) {
+                                                    navigate('/login');
+                                                } else {
+                                                    setSelectedPooja(pooja);
+                                                }
+                                            }}
+                                            className="text-sm font-bold text-primary flex items-center hover:gap-2 transition-all"
+                                        >
                                             Book Now <ArrowRight size={16} className="ml-1" />
                                         </button>
-                                    </div> */}
+                                    </div>
                                 </div>
                             </div>
                         ))}
                     </div>
+                )}
+
+                {selectedPooja && (
+                    <BookingModal
+                        pooja={selectedPooja}
+                        onClose={() => setSelectedPooja(null)}
+                    />
                 )}
             </div>
         </Layout>

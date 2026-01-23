@@ -28,7 +28,7 @@ const TempleCalendar = ({ events }) => {
     };
 
     return (
-        <div className="flex flex-col lg:flex-row gap-8">
+        <div className="flex flex-col lg:flex-row gap-8 items-start">
             <div className="w-full lg:w-1/2">
                 <div className="bg-white p-6 rounded-2xl shadow-sm border border-border/50">
                     <Calendar
@@ -58,7 +58,7 @@ const TempleCalendar = ({ events }) => {
                             {selectedDateEvents.map(event => (
                                 <div key={event.id} className="bg-white p-4 rounded-xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
                                     {event.photoURL && (
-                                        <div className="h-32 mb-3 rounded-lg overflow-hidden relative bg-gray-100">
+                                        <div className="aspect-video w-full mb-3 rounded-lg overflow-hidden relative bg-gray-100">
                                             <img
                                                 src={event.photoURL}
                                                 alt={event.title}

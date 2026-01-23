@@ -6,7 +6,7 @@ import Modal from '../components/ui/Modal';
 import Input from '../components/ui/Input';
 import { db } from '../lib/firebase';
 import { collection, addDoc, getDocs, doc, deleteDoc, updateDoc, query, orderBy, Timestamp, where } from 'firebase/firestore';
-import { Trash2, Edit2, Plus, Calendar, Upload, User as UserIcon, Image as ImageIcon, ArrowLeft, LayoutDashboard, Users, Sparkles, Bell, ScrollText, Flame } from 'lucide-react';
+import { Trash2, Edit2, Plus, Calendar, Upload, User as UserIcon, Image as ImageIcon, ArrowLeft, LayoutDashboard, Users, Sparkles, Bell, ScrollText, Flame, FileText } from 'lucide-react';
 import toast from 'react-hot-toast';
 import imageCompression from 'browser-image-compression';
 import { showDeleteConfirm } from '../utils/alert';
@@ -19,6 +19,7 @@ import GalleryTab from '../components/dashboard/GalleryTab';
 import TickerTab from '../components/dashboard/TickerTab';
 import PoojaTab from '../components/dashboard/PoojaTab';
 import VazhipaduTab from '../components/dashboard/VazhipaduTab';
+import BookingManagement from '../components/dashboard/BookingManagement';
 
 const Dashboard = () => {
     const [activeTab, setActiveTab] = useState('members'); // 'members' | 'events' | 'slider' | 'utsav'
@@ -73,6 +74,37 @@ const Dashboard = () => {
         if (activeTab === 'gallery') fetchAlbums();
         if (activeTab === 'ticker') fetchTickers();
     }, [activeTab, selectedYear]);
+
+    // --- Legacy Admin Migration ---
+    useEffect(() => {
+        const checkAndFixAdminProfile = async () => {
+            const { auth } = await import('../lib/firebase');
+            const user = auth.currentUser;
+            if (user) {
+                try {
+                    const { doc, getDoc, setDoc, serverTimestamp } = await import('firebase/firestore');
+                    const userRef = doc(db, "users", user.uid);
+                    const userSnap = await getDoc(userRef);
+
+                    if (!userSnap.exists()) {
+                        console.log("Legacy Admin detected. Creating profile...");
+                        await setDoc(userRef, {
+                            email: user.email,
+                            role: 'admin',
+                            createdAt: serverTimestamp()
+                        });
+                        toast.success("Admin profile updated for new security rules.");
+                        // Force reload to apply permissions? or just let the next fetch work?
+                        // might need to refresh page or re-trigger fetches.
+                        window.location.reload();
+                    }
+                } catch (e) {
+                    console.error("Auto-migration failed:", e);
+                }
+            }
+        };
+        checkAndFixAdminProfile();
+    }, []);
 
     // --- Member Functions ---
     const fetchMembers = async () => {
@@ -601,6 +633,12 @@ const Dashboard = () => {
                                     label="Vazhipadu / Offerings"
                                 />
                                 <SidebarItem
+                                    active={activeTab === 'bookings'}
+                                    onClick={() => setActiveTab('bookings')}
+                                    icon={<FileText size={18} />}
+                                    label="Pooja Bookings"
+                                />
+                                <SidebarItem
                                     active={activeTab === 'pooja'}
                                     onClick={() => setActiveTab('pooja')}
                                     icon={<Flame size={18} />}
@@ -654,6 +692,7 @@ const Dashboard = () => {
                         {activeTab === 'events' && <EventsTab />}
 
                         {activeTab === 'vazhipadu' && <VazhipaduTab />}
+                        {activeTab === 'bookings' && <BookingManagement />}
                         {activeTab === 'pooja' && <PoojaTab />}
 
                         {activeTab === 'slider' && (
