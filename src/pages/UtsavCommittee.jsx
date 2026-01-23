@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import Layout from '../components/layout/Layout';
 import Card from '../components/ui/Card';
 import { db } from '../lib/firebase';
@@ -6,6 +7,7 @@ import { collection, getDocs, query, orderBy } from 'firebase/firestore';
 import { User as UserIcon } from 'lucide-react';
 
 const UtsavCommittee = () => {
+    const { t } = useTranslation();
     const [selectedYear, setSelectedYear] = useState(new Date().getFullYear().toString());
     const [members, setMembers] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -44,9 +46,9 @@ const UtsavCommittee = () => {
         <Layout>
             <div className="container mx-auto px-4 py-8">
                 <div className="flex flex-col items-center justify-center mb-10 space-y-4">
-                    <h1 className="text-3xl md:text-5xl font-bold text-primary text-center">Utsav Committee</h1>
+                    <h1 className="text-3xl md:text-5xl font-bold text-primary text-center">{t('committee.utsav_title')}</h1>
                     <p className="text-text-muted text-center max-w-2xl">
-                        Dedicated members serving the temple festivals for the year {selectedYear}.
+                        {t('committee.subtitle')} {selectedYear}.
                     </p>
 
                     <div className="flex items-center gap-2 mt-4 bg-white p-2 rounded-lg shadow-sm border border-border">
@@ -97,7 +99,7 @@ const UtsavCommittee = () => {
 
                 {!loading && sortedMembers.length === 0 && (
                     <div className="text-center py-20 text-gray-500">
-                        No committee members found for the year {selectedYear}.
+                        {t('committee.no_members_year', { year: selectedYear })}
                     </div>
                 )}
             </div>

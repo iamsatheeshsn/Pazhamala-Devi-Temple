@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import Layout from '../components/layout/Layout';
 import Card from '../components/ui/Card';
 import { db } from '../lib/firebase';
@@ -6,6 +7,7 @@ import { collection, getDocs } from 'firebase/firestore';
 import { User as UserIcon } from 'lucide-react';
 
 const MainCommittee = () => {
+    const { t } = useTranslation();
     const [members, setMembers] = useState([]);
     const [loading, setLoading] = useState(true);
 
@@ -38,9 +40,9 @@ const MainCommittee = () => {
         <Layout>
             <div className="container mx-auto px-4 py-8">
                 <div className="flex flex-col items-center justify-center mb-10 space-y-4">
-                    <h1 className="text-3xl md:text-5xl font-bold text-primary text-center">Main Committee</h1>
+                    <h1 className="text-3xl md:text-5xl font-bold text-primary text-center">{t('committee.main_title')}</h1>
                     <p className="text-text-muted text-center max-w-2xl">
-                        Dedicated members serving the temple administration.
+                        {t('committee.subtitle')}
                     </p>
                 </div>
 
@@ -77,7 +79,7 @@ const MainCommittee = () => {
 
                 {!loading && sortedMembers.length === 0 && (
                     <div className="text-center py-20 text-gray-500">
-                        No committee members found.
+                        {t('committee.no_members')}
                     </div>
                 )}
             </div>

@@ -1,7 +1,9 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Facebook, Instagram, Youtube, Twitter } from 'lucide-react';
 
 const Footer = ({ hasTicker }) => {
+    const { t } = useTranslation();
     return (
         <footer className={"bg-primary text-white mt-auto pt-3 " + (hasTicker ? "pb-12" : "pb-3")}>
             <div className="container mx-auto px-4">
@@ -19,9 +21,9 @@ const Footer = ({ hasTicker }) => {
                     {/* Center: Content */}
                     <div className="text-center">
                         <h3 className="text-lg font-bold md:hidden">Pazhamala Devi Temple</h3>
-                        <p className="text-xs opacity-80 mb-1">May the blessings of Devi be with you.</p>
+                        <p className="text-xs opacity-80 mb-1">{t('footer.rights')}</p>
                         <div className="text-xs opacity-60">
-                            &copy; {new Date().getFullYear()} All rights reserved.
+                            &copy; {new Date().getFullYear()} {t('footer.rights')}
                         </div>
                     </div>
 

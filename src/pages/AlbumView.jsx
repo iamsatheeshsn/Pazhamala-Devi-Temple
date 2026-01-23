@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useParams, Link } from 'react-router-dom';
 import Layout from '../components/layout/Layout';
 import { db } from '../lib/firebase';
@@ -6,6 +7,7 @@ import { collection, getDocs, query, orderBy, where, doc, getDoc } from 'firebas
 import { ArrowLeft, X, ChevronLeft, ChevronRight } from 'lucide-react';
 
 const AlbumView = () => {
+    const { t } = useTranslation();
     const { albumId } = useParams();
     const [images, setImages] = useState([]);
     const [album, setAlbum] = useState(null);
@@ -69,7 +71,7 @@ const AlbumView = () => {
         <Layout>
             <div className="container mx-auto px-4 py-8">
                 <Link to="/gallery" className="inline-flex items-center text-primary hover:underline mb-6 font-medium">
-                    <ArrowLeft size={18} className="mr-1" /> Back to Gallery
+                    <ArrowLeft size={18} className="mr-1" /> {t('gallery.back_to_albums')}
                 </Link>
 
                 {loading ? (
@@ -77,9 +79,9 @@ const AlbumView = () => {
                 ) : (
                     <>
                         {album && (
-                            <div className="mb-8 border-b border-gray-200 pb-6">
+                            <div className="mb-8 border-b border-gray-200 pb-6 text-center">
                                 <h1 className="text-3xl font-bold text-gray-900 mb-2">{album.title}</h1>
-                                {album.description && <p className="text-text-muted">{album.description}</p>}
+                                {album.description && <p className="text-text-muted max-w-2xl mx-auto">{album.description}</p>}
                             </div>
                         )}
 
@@ -102,7 +104,7 @@ const AlbumView = () => {
 
                         {images.length === 0 && (
                             <div className="text-center py-20 text-gray-500 italic">
-                                No photos in this album yet.
+                                {t('gallery.no_images')}
                             </div>
                         )}
                     </>

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import Layout from '../components/layout/Layout';
 import { db } from '../lib/firebase';
 import { collection, query, orderBy, getDocs } from 'firebase/firestore';
@@ -6,6 +7,7 @@ import { Flame, Star, Sparkles, Search } from 'lucide-react';
 import Input from '../components/ui/Input';
 
 const Poojas = () => {
+    const { t } = useTranslation();
     const [poojas, setPoojas] = useState([]);
     const [loading, setLoading] = useState(true);
     const [searchTerm, setSearchTerm] = useState('');
@@ -35,10 +37,10 @@ const Poojas = () => {
     return (
         <Layout>
             <div className="container mx-auto px-4 py-8 min-h-screen">
-                <div className="text-center mb-10">
-                    <h1 className="text-4xl font-bold text-primary mb-3 font-serif">Pooja List</h1>
-                    <p className="text-text-muted max-w-2xl mx-auto">
-                        Explore our list of varied poojas and offerings. May your prayers reach the divine.
+                <div className="flex flex-col items-center justify-center mb-10 space-y-4">
+                    <h1 className="text-4xl font-bold text-primary text-center font-serif">{t('poojas.title')}</h1>
+                    <p className="text-text-muted text-center max-w-2xl">
+                        {t('poojas.subtitle')}
                     </p>
                 </div>
 
@@ -48,7 +50,7 @@ const Poojas = () => {
                         <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
                         <input
                             type="text"
-                            placeholder="Search for a Pooja..."
+                            placeholder={t('poojas.search_placeholder')}
                             className="w-full pl-10 pr-4 py-3 rounded-full border border-gray-200 focus:outline-none focus:ring-2 focus:ring-primary/20 shadow-sm transition-all"
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
@@ -63,13 +65,13 @@ const Poojas = () => {
                 ) : filteredPoojas.length === 0 ? (
                     <div className="text-center py-16 bg-surface rounded-2xl border border-border/50">
                         <Sparkles className="mx-auto text-primary/30 mb-4" size={48} />
-                        <h3 className="text-xl font-medium text-gray-600">No poojas found matching "{searchTerm}"</h3>
-                        <p className="text-text-muted mt-2">Try searching for something else or browse our full list.</p>
+                        <h3 className="text-xl font-medium text-gray-600">{t('poojas.no_results')} "{searchTerm}"</h3>
+                        <p className="text-text-muted mt-2">{t('poojas.try_again')}</p>
                         <button
                             onClick={() => setSearchTerm('')}
                             className="mt-4 text-primary font-bold hover:underline"
                         >
-                            View All Poojas
+                            {t('poojas.view_all')}
                         </button>
                     </div>
                 ) : (

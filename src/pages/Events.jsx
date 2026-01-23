@@ -1,12 +1,16 @@
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import Layout from '../components/layout/Layout';
 import { db } from '../lib/firebase';
 import { collection, query, orderBy, getDocs } from 'firebase/firestore';
-import { Calendar, MapPin, Clock } from 'lucide-react';
+import { Calendar, MapPin, Clock, List, Grid } from 'lucide-react';
+import TempleCalendar from '../components/events/TempleCalendar';
 
 const Events = () => {
+    const { t } = useTranslation();
     const [events, setEvents] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [view, setView] = useState('list'); // 'list' or 'calendar'
 
     useEffect(() => {
         const fetchEvents = async () => {
@@ -32,22 +36,50 @@ const Events = () => {
     return (
         <Layout>
             <div className="container mx-auto px-4 py-12 min-h-screen">
-                <div className="text-center mb-12">
-                    <h1 className="text-4xl font-bold text-primary mb-4 font-serif">Upcoming Events</h1>
-                    <p className="text-text-muted max-w-2xl mx-auto">
-                        Join us in our celebrations and ceremonies. Mark your calendars for these divine occasions.
+                <div className="flex flex-col items-center justify-center mb-12 space-y-4">
+                    <h1 className="text-4xl font-bold text-primary text-center font-serif">{t('events.title')}</h1>
+                    <p className="text-text-muted text-center max-w-2xl">
+                        {t('events.subtitle')}
                     </p>
+                </div>
+
+                {/* View Toggle */}
+                <div className="flex justify-center mb-8">
+                    <div className="bg-white p-1 rounded-lg border border-border shadow-sm inline-flex">
+                        <button
+                            onClick={() => setView('list')}
+                            className={`flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-all ${view === 'list'
+                                ? 'bg-primary text-white shadow-sm'
+                                : 'text-gray-600 hover:text-primary hover:bg-gray-50'
+                                }`}
+                        >
+                            <List size={16} />
+                            {t('events.view_list')}
+                        </button>
+                        <button
+                            onClick={() => setView('calendar')}
+                            className={`flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-all ${view === 'calendar'
+                                ? 'bg-primary text-white shadow-sm'
+                                : 'text-gray-600 hover:text-primary hover:bg-gray-50'
+                                }`}
+                        >
+                            <Grid size={16} />
+                            {t('events.view_calendar')}
+                        </button>
+                    </div>
                 </div>
 
                 {loading ? (
                     <div className="flex justify-center items-center h-64">
                         <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-primary"></div>
                     </div>
+                ) : view === 'calendar' ? (
+                    <TempleCalendar events={events} />
                 ) : events.length === 0 ? (
                     <div className="text-center py-20 bg-surface rounded-2xl border border-border/50">
                         <Calendar className="mx-auto text-primary/30 mb-4" size={48} />
-                        <h3 className="text-xl font-medium text-gray-600">No upcoming events scheduled.</h3>
-                        <p className="text-text-muted mt-2">Please check back later for updates.</p>
+                        <h3 className="text-xl font-medium text-gray-600">{t('events.no_events')}</h3>
+                        <p className="text-text-muted mt-2">{t('events.check_back')}</p>
                     </div>
                 ) : (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

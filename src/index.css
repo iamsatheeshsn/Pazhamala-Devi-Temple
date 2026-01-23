@@ -51,3 +51,30 @@
   animation: marquee 25s linear infinite;
   min-width: 100%;
 }
+
+/* React Calendar Overrides */
+.react-calendar { 
+    width: 100% !important; 
+    background: transparent !important; 
+    border: none !important; 
+    font-family: inherit !important; 
+} 
+.react-calendar__tile--now { 
+    background: #f3f4f6 !important; 
+    border-radius: 8px;
+} 
+.react-calendar__tile--active { 
+    background: #d946ef !important; 
+    color: white !important; 
+    border-radius: 8px;
+}
+.react-calendar__tile:enabled:hover,
+.react-calendar__tile:enabled:focus {
+    background-color: #fdf4ff !important;
+    border-radius: 8px;
+}
+.react-calendar__navigation button:enabled:hover,
+.react-calendar__navigation button:enabled:focus {
+    background-color: #f3f4f6 !important;
+    border-radius: 8px;
+}

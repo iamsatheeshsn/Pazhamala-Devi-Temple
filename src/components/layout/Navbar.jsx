@@ -1,10 +1,13 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import { useTranslation } from 'react-i18next';
 import { Menu, X, User } from 'lucide-react';
+import LanguageSwitcher from '../ui/LanguageSwitcher';
 
 const Navbar = () => {
     const { currentUser, logout } = useAuth();
+    const { t } = useTranslation();
     const [isMenuOpen, setIsMenuOpen] = React.useState(false);
     const location = useLocation();
 
@@ -35,25 +38,25 @@ const Navbar = () => {
 
                     {/* Desktop Menu */}
                     <div className="hidden md:flex items-center gap-1">
-                        <NavLink to="/" label="Home" active={location.pathname === '/'} />
-                        <NavLink to="/poojas" label="Pooja List" active={location.pathname === '/poojas'} />
-                        <NavLink to="/events" label="Events" active={location.pathname === '/events'} />
-                        <NavLink to="/gallery" label="Gallery" active={location.pathname === '/gallery'} />
+                        <NavLink to="/" label={t('nav.home')} active={location.pathname === '/'} />
+                        <NavLink to="/poojas" label={t('nav.poojas')} active={location.pathname === '/poojas'} />
+                        <NavLink to="/events" label={t('nav.events')} active={location.pathname === '/events'} />
+                        <NavLink to="/gallery" label={t('nav.gallery')} active={location.pathname === '/gallery'} />
 
                         {/* Dropdown for Committees could be nice, but sticking to flat for now */}
-                        <NavLink to="/main-committee" label="Main Committee" active={location.pathname === '/main-committee'} />
-                        <NavLink to="/utsav-committee" label="Utsav Committee" active={location.pathname === '/utsav-committee'} />
+                        <NavLink to="/main-committee" label={t('nav.main_committee')} active={location.pathname === '/main-committee'} />
+                        <NavLink to="/utsav-committee" label={t('nav.utsav_committee')} active={location.pathname === '/utsav-committee'} />
 
                         <div className="w-px h-6 bg-white/20 mx-2"></div>
 
                         {currentUser ? (
                             <>
-                                <NavLink to="/admin/dashboard" label="Dashboard" active={location.pathname.startsWith('/admin')} />
+                                <NavLink to="/admin/dashboard" label={t('nav.dashboard')} active={location.pathname.startsWith('/admin')} />
                                 <button
                                     onClick={() => logout()}
                                     className="ml-2 px-4 py-2 rounded-full border border-white/30 hover:bg-white hover:text-primary transition-all text-sm font-medium"
                                 >
-                                    Logout
+                                    {t('nav.logout')}
                                 </button>
                             </>
                         ) : (
@@ -62,9 +65,14 @@ const Navbar = () => {
                                 className={`ml-2 flex items-center gap-2 px-5 py-2.5 rounded-full bg-accent text-primary font-bold hover:bg-white hover:shadow-lg transition-all transform hover:-translate-y-0.5 ${isActive('/login')}`}
                             >
                                 <User size={18} />
-                                <span>Login</span>
+                                <span>{t('nav.login')}</span>
                             </Link>
                         )}
+                    </div>
+
+                    {/* Language Switcher (Desktop & Mobile) */}
+                    <div className="mr-2 md:mr-0">
+                        <LanguageSwitcher />
                     </div>
 
                     {/* Mobile Menu Button */}
@@ -80,27 +88,27 @@ const Navbar = () => {
                 {isMenuOpen && (
                     <div className="md:hidden py-4 border-t border-white/10 animate-fade-in-down">
                         <div className="flex flex-col gap-2">
-                            <MobileNavLink to="/" label="Home" onClick={() => setIsMenuOpen(false)} active={location.pathname === '/'} />
-                            <MobileNavLink to="/poojas" label="Pooja List" onClick={() => setIsMenuOpen(false)} active={location.pathname === '/poojas'} />
-                            <MobileNavLink to="/events" label="Events" onClick={() => setIsMenuOpen(false)} active={location.pathname === '/events'} />
-                            <MobileNavLink to="/gallery" label="Gallery" onClick={() => setIsMenuOpen(false)} active={location.pathname === '/gallery'} />
-                            <MobileNavLink to="/main-committee" label="Main Committee" onClick={() => setIsMenuOpen(false)} active={location.pathname === '/main-committee'} />
-                            <MobileNavLink to="/utsav-committee" label="Utsav Committee" onClick={() => setIsMenuOpen(false)} active={location.pathname === '/utsav-committee'} />
+                            <MobileNavLink to="/" label={t('nav.home')} onClick={() => setIsMenuOpen(false)} active={location.pathname === '/'} />
+                            <MobileNavLink to="/poojas" label={t('nav.poojas')} onClick={() => setIsMenuOpen(false)} active={location.pathname === '/poojas'} />
+                            <MobileNavLink to="/events" label={t('nav.events')} onClick={() => setIsMenuOpen(false)} active={location.pathname === '/events'} />
+                            <MobileNavLink to="/gallery" label={t('nav.gallery')} onClick={() => setIsMenuOpen(false)} active={location.pathname === '/gallery'} />
+                            <MobileNavLink to="/main-committee" label={t('nav.main_committee')} onClick={() => setIsMenuOpen(false)} active={location.pathname === '/main-committee'} />
+                            <MobileNavLink to="/utsav-committee" label={t('nav.utsav_committee')} onClick={() => setIsMenuOpen(false)} active={location.pathname === '/utsav-committee'} />
 
                             <div className="h-px bg-white/10 my-2"></div>
 
                             {currentUser ? (
                                 <>
-                                    <MobileNavLink to="/admin/dashboard" label="Dashboard" onClick={() => setIsMenuOpen(false)} active={location.pathname.startsWith('/admin')} />
+                                    <MobileNavLink to="/admin/dashboard" label={t('nav.dashboard')} onClick={() => setIsMenuOpen(false)} active={location.pathname.startsWith('/admin')} />
                                     <button
                                         onClick={() => { logout(); setIsMenuOpen(false); }}
                                         className="text-left w-full px-4 py-3 rounded-lg hover:bg-white/10 text-red-200 transition-colors"
                                     >
-                                        Logout
+                                        {t('nav.logout')}
                                     </button>
                                 </>
                             ) : (
-                                <MobileNavLink to="/login" label="Login" onClick={() => setIsMenuOpen(false)} active={location.pathname === '/login'} />
+                                <MobileNavLink to="/login" label={t('nav.login')} onClick={() => setIsMenuOpen(false)} active={location.pathname === '/login'} />
                             )}
                         </div>
                     </div>

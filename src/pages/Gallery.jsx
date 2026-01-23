@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import Layout from '../components/layout/Layout';
 import Card from '../components/ui/Card';
@@ -7,6 +8,7 @@ import { collection, getDocs, query, orderBy } from 'firebase/firestore';
 import { Image as ImageIcon } from 'lucide-react';
 
 const Gallery = () => {
+    const { t } = useTranslation();
     const [albums, setAlbums] = useState([]);
     const [loading, setLoading] = useState(true);
 
@@ -32,9 +34,9 @@ const Gallery = () => {
         <Layout>
             <div className="container mx-auto px-4 py-8">
                 <div className="flex flex-col items-center justify-center mb-10 space-y-4">
-                    <h1 className="text-3xl md:text-5xl font-bold text-primary text-center">Photo Gallery</h1>
+                    <h1 className="text-3xl md:text-5xl font-bold text-primary text-center">{t('gallery.title')}</h1>
                     <p className="text-text-muted text-center max-w-2xl">
-                        Capture the divine moments and celebrations of Pazhamala Devi Temple.
+                        {t('gallery.subtitle')}
                     </p>
                 </div>
 
@@ -80,7 +82,7 @@ const Gallery = () => {
 
                 {!loading && albums.length === 0 && (
                     <div className="text-center py-20 text-gray-500">
-                        No albums found.
+                        {t('gallery.no_albums')}
                     </div>
                 )}
             </div>

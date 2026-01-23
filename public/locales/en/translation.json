@@ -1,0 +1,79 @@
+{
+    "nav": {
+        "home": "Home",
+        "poojas": "Pooja List",
+        "events": "Events",
+        "gallery": "Gallery",
+        "main_committee": "Main Committee",
+        "utsav_committee": "Utsav Committee",
+        "dashboard": "Dashboard",
+        "login": "Login",
+        "logout": "Logout",
+        "subtitle": "Divine Presence"
+    },
+    "home": {
+        "welcome_title": "Welcome to Pazhamala Devi Temple",
+        "welcome_desc": "A place of peace, devotion, and spirituality. Join us in our daily prayers and upcoming events.",
+        "view_events": "View Upcoming Events",
+        "admin_login": "Admin Login",
+        "highlights": "Temple Highlights",
+        "daily_pooja": "Daily Pooja",
+        "daily_pooja_desc": "Join us for the morning (~5:30 AM) and evening (~6:30 PM) aarti and experience divine blessings.",
+        "festivals": "Festivals",
+        "festivals_desc": "Celebrate major festivals like Navaratri, Mandalapooja, and Pongal with the entire community.",
+        "annadanam": "Annadanam",
+        "annadanam_desc": "Participate in our Annadanam programs. Serving food to devotees is serving God."
+    },
+    "poojas": {
+        "title": "Pooja List",
+        "subtitle": "Explore our list of varied poojas and offerings. May your prayers reach the divine.",
+        "search_placeholder": "Search for a Pooja...",
+        "no_results": "No poojas found matching",
+        "try_again": "Try searching for something else or browse our full list.",
+        "view_all": "View All Poojas"
+    },
+    "events": {
+        "title": "Upcoming Events",
+        "subtitle": "Join us in our celebrations and ceremonies.",
+        "no_events": "No upcoming events scheduled at the moment.",
+        "check_back": "Please check back later for updates.",
+        "view_list": "List View",
+        "view_calendar": "Calendar View",
+        "no_events_date": "No events on {{date}}"
+    },
+    "gallery": {
+        "title": "Photo Gallery",
+        "subtitle": "Glimpses of our temple, festivals, and community.",
+        "albums": "Albums",
+        "no_albums": "No albums found yet.",
+        "view_album": "View Album",
+        "back_to_albums": "Back to Albums",
+        "no_images": "No images in this album yet."
+    },
+    "committee": {
+        "main_title": "Main Committee",
+        "utsav_title": "Utsav Committee",
+        "subtitle": "Meet the dedicated members serving our temple community.",
+        "role": "Role",
+        "phone": "Phone",
+        "email": "Email",
+        "no_members_year": "No members found for {{year}}.",
+        "no_members": "No committee members found."
+    },
+    "login": {
+        "title": "Admin Login",
+        "subtitle": "Enter your credentials to access the dashboard",
+        "email_label": "Email Address",
+        "password_label": "Password",
+        "submit": "Sign In",
+        "logging_in": "Signing in...",
+        "success": "Logged in successfully!",
+        "failure": "Failed to log in. Please check your credentials."
+    },
+    "footer": {
+        "quick_links": "Quick Links",
+        "contact_us": "Contact Us",
+        "follow_us": "Follow Us",
+        "rights": "All rights reserved."
+    }
+}
